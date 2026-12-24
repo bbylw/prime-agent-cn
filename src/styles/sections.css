@@ -1526,6 +1526,7 @@
     padding: 8px var(--gutter) calc(8px + env(safe-area-inset-bottom));
     background: var(--bone);
     border-top: 1px solid var(--line-strong);
+    box-shadow: 0 -16px 30px -24px rgba(16, 19, 14, 0.5);
     visibility: hidden;
     transform: translateY(100%);
     transition:
@@ -1547,6 +1548,7 @@
   .mobile-bar[data-tone='dark'] {
     background: var(--dark);
     border-top-color: rgba(237, 234, 223, 0.16);
+    box-shadow: 0 -16px 30px -24px rgba(0, 0, 0, 0.8);
   }
 
   .bar-progress {
@@ -1590,7 +1592,7 @@
   }
 
   .bar-index {
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.1em;
     color: var(--pine);
   }
@@ -1598,8 +1600,8 @@
   .bar-label {
     overflow: hidden;
     font-family: var(--font-body);
-    font-size: 11.5px;
-    letter-spacing: 0.04em;
+    font-size: 12px;
+    letter-spacing: 0.03em;
     color: var(--muted);
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1654,8 +1656,8 @@
   .bar-cta {
     height: 44px;
     padding: 0 20px;
-    font-size: 10px;
-    letter-spacing: 0.14em;
+    font-size: 11px;
+    letter-spacing: 0.1em;
   }
 
   .mobile-bar[data-tone='dark'] .bar-cta {
