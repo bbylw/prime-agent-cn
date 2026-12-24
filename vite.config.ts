@@ -1,5 +1,5 @@
-import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite-plus'
 
 export default defineConfig({
   plugins: [react()],
@@ -8,5 +8,17 @@ export default defineConfig({
   server: {
     port: 5173,
     host: true,
+  },
+  lint: {
+    ignorePatterns: ['dist/**', 'node_modules/**'],
+    options: {
+      typeAware: true,
+      typeCheck: true,
+    },
+  },
+  fmt: {
+    semi: false,
+    singleQuote: true,
+    ignorePatterns: ['dist/**', 'node_modules/**', 'pnpm-lock.yaml'],
   },
 })

@@ -1,46 +1,26 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
+import { useInView } from '../lib/useInView'
 
 type RevealProps = {
   children: ReactNode
-  delay?: number
+  index?: number
   className?: string
-  style?: CSSProperties
+  as?: 'div' | 'li' | 'section' | 'article' | 'header' | 'footer'
 }
 
-export default function Reveal({ children, delay = 0, className = '', style }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setVisible(true)
-      return
-    }
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisible(true)
-          io.disconnect()
-        }
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -48px 0px' },
-    )
-
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
+export function Reveal({ children, index = 0, className, as = 'div' }: RevealProps) {
+  const { ref, inView } = useInView<HTMLElement>()
+  const Tag = as
 
   return (
-    <div
-      ref={ref}
-      className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
-      style={{ ...style, ['--reveal-delay' as string]: `${delay}ms` }}
+    <Tag
+      ref={ref as never}
+      className={className ? `reveal ${className}` : 'reveal'}
+      data-reveal=""
+      data-in={inView ? 'true' : 'false'}
+      style={{ '--i': index } as CSSProperties}
     >
       {children}
-    </div>
+    </Tag>
   )
 }
