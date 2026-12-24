@@ -31,12 +31,14 @@ export function Nav() {
     }
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    document.body.dataset.menuOpen = 'true'
     document.addEventListener('keydown', onKey)
     const first = menuRef.current?.querySelector<HTMLAnchorElement>('.mobile-link')
     first?.focus()
 
     return () => {
       document.body.style.overflow = previous
+      delete document.body.dataset.menuOpen
       document.removeEventListener('keydown', onKey)
       toggleRef.current?.focus({ preventScroll: true })
     }

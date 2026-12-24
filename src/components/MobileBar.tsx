@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { GitHubIcon } from './Mark'
 
 const sections = [
@@ -14,6 +14,7 @@ export function MobileBar() {
   const [visible, setVisible] = useState(false)
   const [active, setActive] = useState(0)
   const [dark, setDark] = useState(false)
+  const progressRef = useRef<HTMLSpanElement | null>(null)
 
   useEffect(() => {
     const footer = document.querySelector<HTMLElement>('.footer')
@@ -23,7 +24,7 @@ export function MobileBar() {
       frame = 0
       setVisible(window.scrollY > 420)
 
-      const mark = window.innerHeight * 0.45
+      const mark = 132
       let current = 0
       sections.forEach((section, index) => {
         const element = document.getElementById(section.id)
@@ -32,7 +33,13 @@ export function MobileBar() {
       setActive(current)
 
       if (footer) {
-        setDark(footer.getBoundingClientRect().top < window.innerHeight - 48)
+        setDark(footer.getBoundingClientRect().top < window.innerHeight - 56)
+      }
+
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress})`
       }
     }
 
@@ -59,11 +66,12 @@ export function MobileBar() {
       data-visible={visible ? 'true' : 'false'}
       data-tone={dark ? 'dark' : 'light'}
     >
+      <span className="bar-progress" aria-hidden="true">
+        <span ref={progressRef} className="bar-progress-fill" />
+      </span>
+
       <p className="bar-status">
         <span className="bar-index">{String(active + 1).padStart(2, '0')}</span>
-        <span className="bar-slash" aria-hidden="true">
-          /
-        </span>
         <span className="bar-label">{section.label}</span>
       </p>
 

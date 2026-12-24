@@ -1549,6 +1549,37 @@
     border-top-color: rgba(237, 234, 223, 0.16);
   }
 
+  .bar-progress {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    overflow: hidden;
+    background: var(--line-2);
+  }
+
+  .bar-progress-fill {
+    display: block;
+    height: 100%;
+    background: var(--pine);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.12s linear;
+  }
+
+  .mobile-bar[data-tone='dark'] .bar-progress {
+    background: rgba(237, 234, 223, 0.1);
+  }
+
+  .mobile-bar[data-tone='dark'] .bar-progress-fill {
+    background: var(--mint);
+  }
+
+  body[data-menu-open='true'] .mobile-bar {
+    visibility: hidden;
+  }
+
   .bar-status {
     display: flex;
     align-items: baseline;
@@ -1559,14 +1590,9 @@
   }
 
   .bar-index {
-    font-size: 10px;
+    font-size: 10.5px;
     letter-spacing: 0.1em;
     color: var(--pine);
-  }
-
-  .bar-slash {
-    font-size: 10px;
-    color: var(--faint);
   }
 
   .bar-label {
@@ -1579,12 +1605,18 @@
     white-space: nowrap;
   }
 
-  .mobile-bar[data-tone='dark'] .bar-index {
-    color: var(--mint);
+  .bar-label::before {
+    content: '·';
+    margin-right: 5px;
+    color: var(--faint);
   }
 
-  .mobile-bar[data-tone='dark'] .bar-slash {
-    color: rgba(237, 234, 223, 0.34);
+  .mobile-bar[data-tone='dark'] .bar-label::before {
+    color: rgba(237, 234, 223, 0.4);
+  }
+
+  .mobile-bar[data-tone='dark'] .bar-index {
+    color: var(--mint);
   }
 
   .mobile-bar[data-tone='dark'] .bar-label {
@@ -1601,8 +1633,8 @@
   .bar-github {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     color: var(--faint);
     transition: color 0.2s var(--ease);
   }
@@ -1620,8 +1652,8 @@
   }
 
   .bar-cta {
-    height: 40px;
-    padding: 0 18px;
+    height: 44px;
+    padding: 0 20px;
     font-size: 10px;
     letter-spacing: 0.14em;
   }
@@ -1632,7 +1664,7 @@
   }
 
   .footer {
-    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
 
   .footer-top {
