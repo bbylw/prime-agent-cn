@@ -17,7 +17,7 @@ export function MobileBar() {
   const progressRef = useRef<HTMLSpanElement | null>(null)
 
   useEffect(() => {
-    const footer = document.querySelector<HTMLElement>('.footer')
+    const surfaces = Array.from(document.querySelectorAll<HTMLElement>('.dark-section, .footer'))
     let frame = 0
 
     const update = () => {
@@ -32,9 +32,12 @@ export function MobileBar() {
       })
       setActive(current)
 
-      if (footer) {
-        setDark(footer.getBoundingClientRect().top < window.innerHeight - 56)
-      }
+      const probe = window.innerHeight - 30
+      const onDark = surfaces.some((element) => {
+        const rect = element.getBoundingClientRect()
+        return rect.top <= probe && rect.bottom >= probe
+      })
+      setDark(onDark)
 
       const max = document.documentElement.scrollHeight - window.innerHeight
       const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0
