@@ -73,9 +73,14 @@ export function Footer() {
         </p>
 
         <div className="footer-legal">
-          <span>MIT License</span>
-          <span>arXiv:2608.23552</span>
-          <span>© 2026 Prime Intellect</span>
+          <div className="footer-legal-meta">
+            <span>MIT License</span>
+            <span>arXiv:2608.23552</span>
+            <span>© 2026 Prime Intellect</span>
+          </div>
+          <a className="footer-top-link" href="#top">
+            回到顶部
+          </a>
         </div>
       </div>
     </footer>
